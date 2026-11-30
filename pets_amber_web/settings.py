@@ -143,6 +143,7 @@ if os.getenv('EMAIL_HOST'):
                 'username': os.getenv('EMAIL_HOST_USER', ''),
                 'password': os.getenv('EMAIL_HOST_PASSWORD', ''),
                 'use_tls': _env_bool('EMAIL_USE_TLS', True),
+                'timeout': 10,
             },
         },
     }
@@ -199,3 +200,10 @@ if os.getenv('SUPABASE_S3_ACCESS_KEY'):
         'default': {'BACKEND': 'storages.backends.s3.S3Storage'},
         'staticfiles': {'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage'},
     }
+
+CACHES = {
+    'default': {
+        'BACKEND': 'django.core.cache.backends.db.DatabaseCache',
+        'LOCATION': 'cache_throttle',
+    }
+}
